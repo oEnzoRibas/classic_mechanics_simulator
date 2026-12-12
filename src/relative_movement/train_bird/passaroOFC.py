@@ -266,9 +266,11 @@ def formatar_relogio(minutos):
 
     return '{:02d}:{:02d}:{:02d}'.format(horas, minutos, segundos)
 
-# Monta o flashcard para abrir uma etapa da resolução por clique.
+# Monta o flashcard para revelar a resolução completa em um clique.
 
 def html_flashcard():
+
+    # Monta um cartão que revela a resolução completa em um clique.
 
     html = (
 
@@ -280,37 +282,31 @@ def html_flashcard():
 
         '<summary style="cursor:pointer;font-weight:bold;">'
 
-        'Flashcard — clique para abrir o problema original</summary>'
+        'Flashcard — clique para ver o problema e a resolução completa</summary>'
 
         '<p>' + PROBLEMA_ORIGINAL + '</p>'
 
         '<p style="color:#526078;font-size:13px;">'
 
-        'Esta resolução usa os valores originais, mesmo que você altere as velocidades da simulação. '
-
-        'Clique nas etapas para revelar a solução.</p>'
+        'Resolução com os valores originais do problema, mesmo que as velocidades da simulação sejam alteradas.</p>'
 
     )
-
-    # Cada etapa fica dentro da anterior para aparecer na ordem.
 
     for titulo, explicacao in PASSOS_ORIGINAIS:
 
         html += (
 
-            '<details style="margin:10px 0 0;padding:10px 14px;'
+            '<section style="margin:10px 0 0;padding:10px 14px;'
 
             'border-left:3px solid #2563eb;background:white;border-radius:6px;">'
 
-            '<summary style="cursor:pointer;font-weight:bold;">'
+            '<h3 style="margin:0 0 6px;font-size:16px;">' + titulo + '</h3>'
 
-            + titulo + '</summary><p>' + explicacao + '</p>'
+            '<p style="margin:0;">' + explicacao + '</p></section>'
 
         )
 
-    # Fecha as etapas e termina o cartão.
-
-    html += '</details>' * (len(PASSOS_ORIGINAIS) + 1)
+    html += '</details>'
 
     return html
 
